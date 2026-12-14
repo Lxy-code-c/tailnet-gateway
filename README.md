@@ -1,3 +1,5 @@
+> **已归档：** 本项目的只读文件浏览与审计能力已合并进 [TailRemote](https://github.com/Lxy-code-c/tailremote) v1.1.0。Tailscale 方向只保留 TailRemote 一个主线，本仓库不再单独发版，Release 仅作历史留存。
+
 # Tailnet Gateway
 
 真实 Tailscale 节点 + 个人内网远程入口。不是 UI 仿品，不是演示数据：网关进程本身就是一条真实的 Tailscale 连接，使用官方 `tailscale.com` 网络栈加入你的 tailnet。
