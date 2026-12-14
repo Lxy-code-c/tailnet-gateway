@@ -6,7 +6,7 @@ export GOTOOLCHAIN=auto
 export GOFLAGS=-mod=mod
 export GOPROXY="${GOPROXY:-https://proxy.golang.org,direct}"
 mkdir -p bin
-go build -trimpath -ldflags "-s -w" -o bin/tailscaled tailscale.com/cmd/tailscaled
-go build -trimpath -ldflags "-s -w" -o bin/tailscale  tailscale.com/cmd/tailscale
-go build -trimpath -ldflags "-s -w" -o bin/tngateway  ./cmd/tngateway
+go build -trimpath -ldflags "-s -w -X tailscale.com/version.longStamp=1.106.5-tngw -X tailscale.com/version.shortStamp=1.106.5" -o bin/tailscaled tailscale.com/cmd/tailscaled
+go build -trimpath -ldflags "-s -w -X tailscale.com/version.longStamp=1.106.5-tngw -X tailscale.com/version.shortStamp=1.106.5" -o bin/tailscale  tailscale.com/cmd/tailscale
+go build -trimpath -ldflags "-s -w -X tailscale.com/version.longStamp=1.106.5-tngw -X tailscale.com/version.shortStamp=1.106.5" -o bin/tngateway  ./cmd/tngateway
 echo "built:"; ls -lh bin

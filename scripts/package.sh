@@ -10,9 +10,9 @@ for target in linux/amd64 linux/arm64 windows/amd64 darwin/amd64 darwin/arm64; d
   out="dist/tailnet-gateway_${VERSION}_${os}_${arch}"
   mkdir -p "$out"
   ext=""; [ "$os" = windows ] && ext=".exe"
-  CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath -ldflags "-s -w" -o "$out/tailscaled$ext" tailscale.com/cmd/tailscaled
-  CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath -ldflags "-s -w" -o "$out/tailscale$ext" tailscale.com/cmd/tailscale
-  CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath -ldflags "-s -w" -o "$out/tngateway$ext" ./cmd/tngateway
+  CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath -ldflags "-s -w -X tailscale.com/version.longStamp=1.106.5-tngw -X tailscale.com/version.shortStamp=1.106.5" -o "$out/tailscaled$ext" tailscale.com/cmd/tailscaled
+  CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath -ldflags "-s -w -X tailscale.com/version.longStamp=1.106.5-tngw -X tailscale.com/version.shortStamp=1.106.5" -o "$out/tailscale$ext" tailscale.com/cmd/tailscale
+  CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath -ldflags "-s -w -X tailscale.com/version.longStamp=1.106.5-tngw -X tailscale.com/version.shortStamp=1.106.5" -o "$out/tngateway$ext" ./cmd/tngateway
   cp config.example.json README.md LICENSE "$out/"
   [ "$os" = windows ] && cp scripts/run-windows.ps1 "$out/" || cp scripts/run.sh "$out/"
   (cd dist && zip -qr "$(basename "$out").zip" "$(basename "$out")")
