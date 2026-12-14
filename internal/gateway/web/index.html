@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tailnet Gateway</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="mark">TG</div><div><b>Tailnet Gateway</b><span>个人设备远程入口</span></div></div>
+    <nav><a href="/">总览</a><a href="#files">文件</a><a href="#wol">唤醒</a><a href="#connect">远程桌面</a><a href="#audit">审计</a></nav>
+  </header>
+
+  <section class="hero">
+    <div><div class="eyebrow">REAL TAILSCALE · TSNET NODE</div><h1>这台设备，已经在你的 tailnet 里。</h1><p class="lead">网关作为独立节点加入 tailnet，提供白名单内的文件读取、Wake-on-LAN、RDP/VNC 连接信息与审计。没有演示数据。</p></div>
+    <div class="status-card"><span class="dot"></span><div><b id="hostname">加载中…</b><div id="ips" class="mono">—</div><small id="tailnet">—</small></div></div>
+  </section>
+
+  <div class="grid">
+    <section class="card" id="wol"><div class="card-head"><h2>远程开机</h2><span class="tag">仅配置内 MAC</span></div><p class="hint">发送标准 WoL 魔术包。目标必须与网关在同一广播域；跨网段需要路由器或常开中继。</p><div id="wolList" class="list"></div></section>
+    <section class="card" id="connect"><div class="card-head"><h2>远程桌面</h2><span class="tag">不保存密码</span></div><p class="hint">只生成 RDP 文件 / VNC 地址 / SSH 命令，不代执行，也不会绕过目标机的登录。</p><div id="connectList" class="list"></div></section>
+  </div>
+
+  <section class="card" id="files">
+    <div class="card-head"><h2>文件浏览</h2><span class="tag">只读 · 20 MB 上限</span></div>
+    <div class="toolbar"><select id="rootSel"></select><button id="upBtn" class="btn ghost">上一级</button><span id="pathLabel" class="mono muted">/</span></div>
+    <div id="fileList" class="files"></div>
+  </section>
+
+  <section class="card" id="audit"><div class="card-head"><h2>审计</h2><button id="refreshAudit" class="btn ghost sm">刷新</button></div><div id="auditList" class="audit"></div></section>
+
+  <footer>Tailnet Gateway 是自托管扩展，不是 Tailscale 官方产品。所有操作仅作用于你配置的设备和目录。</footer>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

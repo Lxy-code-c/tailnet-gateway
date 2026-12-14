@@ -1,0 +1,38 @@
+{
+  "listen": ":443",
+  "tsnetHostname": "tngateway",
+  "stateDir": "data/tsnet",
+  "allowedRoots": [
+    "D:/共享/只读资料",
+    "/Users/me/Public/readonly"
+  ],
+  "wol": [
+    {
+      "name": "home-nas",
+      "mac": "AA:BB:CC:DD:EE:FF",
+      "broadcast": "192.168.1.255"
+    }
+  ],
+  "connect": [
+    {
+      "name": "classroom-pc",
+      "protocol": "rdp",
+      "host": "100.88.12.3",
+      "port": 3389,
+      "username": "student"
+    },
+    {
+      "name": "home-nas",
+      "protocol": "ssh",
+      "host": "100.88.12.2",
+      "port": 22,
+      "username": "root"
+    },
+    {
+      "name": "mac-mini",
+      "protocol": "vnc",
+      "host": "100.88.12.9",
+      "port": 5900
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 · Tailnet Gateway</title><link rel="stylesheet" href="/styles.css"></head>
+<body class="login-body">
+<form class="login" method="post" action="/login">
+  <div class="mark big">TG</div>
+  <h1>Tailnet Gateway</h1>
+  <p>输入部署时设置的访问 token。它不会上传，只用于这层网页鉴权。</p>
+  <input name="token" type="password" placeholder="TNGATEWAY_TOKEN" autocomplete="off" required autofocus>
+  <button class="btn primary" type="submit">进入</button>
+  <small id="err"></small>
+</form>
+</body>
+</html>

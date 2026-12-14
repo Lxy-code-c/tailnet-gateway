@@ -1,0 +1,21 @@
+[Unit]
+Description=Tailnet Gateway (real tsnet node)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tailnet
+WorkingDirectory=/opt/tailnet-gateway
+EnvironmentFile=/etc/tailnet-gateway.env
+ExecStart=/opt/tailnet-gateway/tngateway -config /opt/tailnet-gateway/config.json
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+ReadWritePaths=/opt/tailnet-gateway/data
+
+[Install]
+WantedBy=multi-user.target

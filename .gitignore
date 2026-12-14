@@ -1,0 +1,8 @@
+bin/
+dist/
+data/
+*.state
+*.log
+config.json
+.token
+.DS_Store
