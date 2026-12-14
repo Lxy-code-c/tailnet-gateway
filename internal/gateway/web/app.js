@@ -54,7 +54,7 @@ async function listFiles(path){
 }
 function fmtSize(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(1)+' MB';}
 async function loadAudit(){
-  try{const d=await api('/api/audit');$('#auditList').innerHTML=d.entries.length?d.entries.slice().reverse().map(e=>`<div class="arow"><time>${esc(e.at.replace('T',' ').slice(0,19))}</time><b>${esc(e.action)}</b><span>${esc(e.detail)}</span><span class="${e.ok?'ok':'bad'}">${e.ok?'OK':'拒绝'}</span></div>`).join(''):'<p class="hint">还没有记录。</p>';}catch(e){}
+  try{const d=await api('/api/audit');$('#auditList').innerHTML=d.entries.length?d.entries.slice().reverse().map(e=>`<div class="arow"><time>${esc(e.at.replace('T',' ').slice(0,19))}</time><b>${esc(e.action)}</b><span>${esc(e.detail)}</span><span class="rem">${esc(e.remote||'')}</span><span class="${e.ok?'ok':'bad'}">${e.ok?'OK':'拒绝'}</span></div>`).join(''):'<p class="hint">还没有记录。</p>';}catch(e){}
 }
 $('#rootSel').onchange=e=>{curRoot=e.target.value;listFiles('')};
 $('#upBtn').onclick=()=>{if(!curPath)return;const parts=curPath.split('/');parts.pop();listFiles(parts.join('/'))};

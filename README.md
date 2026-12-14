@@ -6,6 +6,12 @@
 - 网关实现：官方 `tsnet` 库，`tngateway` 作为独立节点出现在 Tailscale 后台
 - 同时提供由同一份上游源码编译的 `tailscaled` 与 `tailscale` CLI
 
+## 界面（本地调试模式）
+
+![控制台](docs/dashboard-local-debug.png)
+
+上图是 `-local` 调试模式，页面会明确标注 `LOCAL DEBUG · NOT IN TAILNET`。真实模式节点名与 tailnet IP 来自 tsnet 状态。
+
 ## 它做什么
 
 在 tailnet 内提供一个受控的网页入口，把"回家/回教室"的常用动作收在一页：
